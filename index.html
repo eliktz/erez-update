@@ -1,0 +1,245 @@
+<!doctype html>
+<html dir="rtl" lang="he">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>איפה אנחנו עומדים — עוזר ה-AI של ארז</title>
+<style>
+  :root {
+    --bg: #FAF5EC;
+    --surface: #FFFFFF;
+    --surface-2: #F3ECDF;
+    --ink: #2B221A;
+    --ink-soft: #6E6155;
+    --line: #E4D9C8;
+    --accent: #E8622C;
+    --accent-ink: #FFFFFF;
+    --good: #20795B;
+    --good-soft: #E3F0E9;
+    --warn: #9A5B12;
+    --warn-soft: #FBF0DF;
+    --focus: #1D63C7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #211B15; --surface: #2B241D; --surface-2: #352D24;
+      --ink: #F2EAE0; --ink-soft: #B3A594; --line: #463C30;
+      --accent: #F07A42; --accent-ink: #241408;
+      --good: #43A97F; --good-soft: #24352C;
+      --warn: #D69A4E; --warn-soft: #362B1B;
+      --focus: #7FB1F5;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #211B15; --surface: #2B241D; --surface-2: #352D24;
+    --ink: #F2EAE0; --ink-soft: #B3A594; --line: #463C30;
+    --accent: #F07A42; --accent-ink: #241408;
+    --good: #43A97F; --good-soft: #24352C;
+    --warn: #D69A4E; --warn-soft: #362B1B;
+    --focus: #7FB1F5;
+  }
+  :root[data-theme="light"] {
+    --bg: #FAF5EC; --surface: #FFFFFF; --surface-2: #F3ECDF;
+    --ink: #2B221A; --ink-soft: #6E6155; --line: #E4D9C8;
+    --accent: #E8622C; --accent-ink: #FFFFFF;
+    --good: #20795B; --good-soft: #E3F0E9;
+    --warn: #9A5B12; --warn-soft: #FBF0DF;
+    --focus: #1D63C7;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body { margin: 0; background: var(--bg); }
+  .wrap {
+    direction: rtl;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Hebrew", Arial, sans-serif;
+    color: var(--ink);
+    line-height: 1.65;
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 32px 20px 80px;
+  }
+  .hello { font-size: 34px; font-weight: 800; margin: 0 0 12px; letter-spacing: -0.5px; text-wrap: balance; }
+  .lede { font-size: 18px; color: var(--ink-soft); margin: 0 0 8px; }
+  .section-label { font-size: 12px; font-weight: 700; letter-spacing: 1.6px; color: var(--accent); margin: 44px 0 6px; }
+  h2 { font-size: 24px; font-weight: 800; margin: 0 0 14px; text-wrap: balance; }
+  h3 { font-size: 18px; font-weight: 700; margin: 0 0 8px; }
+  p { margin: 0 0 12px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 14px; padding: 18px; margin-bottom: 12px;
+  }
+  ul { margin: 0 0 12px; padding-inline-start: 22px; }
+  li { margin-bottom: 7px; }
+  ol.steps { margin: 0 0 12px; padding-inline-start: 22px; }
+  ol.steps li { margin-bottom: 6px; }
+  .phase { display: flex; gap: 14px; margin-bottom: 18px; align-items: flex-start; }
+  .phase-num {
+    flex: none; width: 42px; height: 42px; border-radius: 12px;
+    background: var(--accent); color: var(--accent-ink);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 17px;
+  }
+  .phase-body { flex: 1; }
+  .phase-title { font-size: 18px; font-weight: 800; margin: 2px 0 6px; }
+  .pill {
+    display: inline-block; font-size: 12px; font-weight: 700;
+    border-radius: 999px; padding: 3px 11px; margin-inline-start: 6px;
+    background: var(--good-soft); color: var(--good);
+  }
+  .pill.wait { background: var(--warn-soft); color: var(--warn); }
+  .note {
+    border-inline-start: 3px solid var(--warn); background: var(--warn-soft);
+    border-radius: 0 10px 10px 0; padding: 14px 16px; margin-bottom: 12px;
+  }
+  .note h3 { color: var(--warn); }
+  .ladder { display: flex; flex-direction: column; gap: 14px; }
+  .rung { display: flex; gap: 12px; align-items: flex-start; }
+  .rung-dot {
+    flex: none; width: 26px; height: 26px; border-radius: 50%;
+    background: var(--good); color: #fff; font-size: 13px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; margin-top: 3px;
+  }
+  .rung.later .rung-dot { background: var(--surface-2); color: var(--ink-soft); }
+  .rung-body { flex: 1; }
+  .rung-title { font-weight: 800; margin-bottom: 2px; }
+  code, .ltr {
+    direction: ltr; unicode-bidi: isolate; display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 14px; background: var(--surface-2); border-radius: 6px;
+    padding: 1px 7px; white-space: nowrap;
+  }
+  .files { list-style: none; padding: 0; margin: 0; }
+  .files li { display: flex; gap: 10px; align-items: baseline; margin-bottom: 10px; flex-wrap: wrap; }
+  .footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: 15px; }
+  a { color: var(--accent); }
+  a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  strong { font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="wrap" lang="he">
+  <h1 class="hello">ארז — איפה אנחנו עומדים 🎬</h1>
+  <p class="lede">העוזר בנוי. הכול כתוב ונבדק. עכשיו צריך ממך שלושה דברים כדי להדליק אותו — והראשון לוקח שתי דקות.</p>
+
+  <div class="section-label">מה כבר קיים</div>
+  <h2>בנינו את כל מה שהבטחנו לחודש הראשון</h2>
+
+  <div class="card">
+    <ul>
+      <li><strong>הבוט שמנתח סרטונים</strong> — שולח לו לינק לרילס, טיקטוק או שורטס, ומקבל בחזרה ניתוח בעברית: מה ההוק, למה זה עבד, ומה אתה יכול לקחת מזה.</li>
+      <li><strong>הדוח של 7:00</strong> — עובר על היוצרים שאתה עוקב אחריהם, בוחר את הסרטונים שעולים הכי מהר, וכותב לך דוח בעברית לקריאה עם הקפה.</li>
+      <li><strong>דף אינטרנט לדוח</strong> — כי הודעה אחת בטלגרם לא מספיקה לעשרה סרטונים.</li>
+      <li><strong>הקבצים שלך</strong> — הטקסטים שאומרים ל-AI מה לחפש ואיך לדבר איתך. אתה משנה אותם, המערכת משתנה. בלי קוד.</li>
+    </ul>
+  </div>
+
+  <div class="note">
+    <h3>אבל — הוא עוד לא רץ אף פעם באמת</h3>
+    <p>אין לנו עדיין מפתח. בלי מפתח ה-AI לא יכול לראות אפילו סרטון אחד. זה מה שחוסם הכול עכשיו.</p>
+  </div>
+
+  <div class="section-label">מה צריך ממך</div>
+  <h2>שלושה דברים</h2>
+
+  <div class="phase">
+    <div class="phase-num">1</div>
+    <div class="phase-body">
+      <div class="phase-title">מפתח Gemini <span class="pill wait">הכי דחוף</span></div>
+      <p>זה מה שנותן ל-AI לראות את הסרטון. בלי זה שום דבר לא זז.</p>
+      <ol class="steps">
+        <li>תיכנס ל-<a href="https://aistudio.google.com/apikey" class="ltr">aistudio.google.com/apikey</a></li>
+        <li>תתחבר עם חשבון גוגל</li>
+        <li>תלחץ על <code>Create API key</code></li>
+        <li>תעתיק את המפתח ותשלח לאליק — <strong>בפרטי, לא בקבוצה</strong></li>
+      </ol>
+      <p><strong>כמה זה עולה?</strong> גרושים. ניתוח של סרטון אחד עולה בערך חצי סנט. חודש שלם — בערך 2–5 דולר. שמנו במערכת תקרה קשיחה: אם עוברים אותה, היא עוצרת לבד ומודיעה. אתה לא יכול להתעורר להפתעה בחשבון.</p>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-num">2</div>
+    <div class="phase-body">
+      <div class="phase-title">רשימת היוצרים</div>
+      <p>בין עשרה לשלושים יוצרים שאתה עוקב אחריהם ורוצה שנשים עליהם עין. אינסטגרם, טיקטוק, יוטיוב — הכול.</p>
+      <p>פשוט תשלח לינקים לפרופילים. זה הכול, אנחנו נסדר את השאר.</p>
+      <p><strong>למה זה חשוב:</strong> בלי הרשימה, לדוח של הבוקר אין על מה להסתכל. הוא פשוט יגיד לך "לא מצאתי כלום" כל בוקר מחדש.</p>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-num">3</div>
+    <div class="phase-body">
+      <div class="phase-title">חמישה סרטונים הכי טובים שלך</div>
+      <p>לינקים לחמישה רילסים שהכי עבדו לך.</p>
+      <p><strong>למה:</strong> נריץ עליהם את הניתוח ונראה אם ה-AI באמת מבין משהו — או סתם ממציא. אתה תדע להגיד את זה תוך שנייה, כי אלה הסרטונים שלך. ובהמשך, מהם המערכת תלמד את הסגנון שלך.</p>
+    </div>
+  </div>
+
+  <div class="section-label">מה יקרה אחר כך</div>
+  <h2>לפי הסדר</h2>
+
+  <div class="ladder">
+    <div class="rung">
+      <div class="rung-dot">1</div>
+      <div class="rung-body">
+        <div class="rung-title">בודקים על הסרטון שלך — ואתה שופט</div>
+        <p>ברגע שיש מפתח, מריצים את הניתוח על הרילס הכי טוב שלך ושולחים לך את מה שיצא. <strong>אתה תגיד אם זה טוב.</strong> אם העברית יוצאת כללית או משעממת — משנים את הטקסט (זה קובץ שלך) עד שזה טוב. זה הרגע הכי חשוב בפרויקט כולו.</p>
+      </div>
+    </div>
+
+    <div class="rung">
+      <div class="rung-dot">2</div>
+      <div class="rung-body">
+        <div class="rung-title">הבוט בטלגרם</div>
+        <p>שולח לינק → מקבל ניתוח בעברית תוך שניות. עובד על אינסטגרם, טיקטוק ויוטיוב. זה הדבר הראשון שיהיה לך ביד.</p>
+      </div>
+    </div>
+
+    <div class="rung">
+      <div class="rung-dot">3</div>
+      <div class="rung-body">
+        <div class="rung-title">הדוח של 7:00</div>
+        <p>אחרי שתשלח את רשימת היוצרים.</p>
+        <p><strong>חשוב שתדע מראש:</strong> בהתחלה הדוח יסתכל על <strong>יוטיוב בלבד</strong>. לקרוא אינסטגרם וטיקטוק אוטומטית דורש שירות חיצוני בתשלום שאנחנו עוד בוחרים — זה יגיע, אבל לא ביום הראשון. (לשלוח לבוט לינק לרילס מאינסטגרם ולקבל ניתוח? זה עובד מיד. רק המעקב האוטומטי הוא זה שמחכה.)</p>
+      </div>
+    </div>
+
+    <div class="rung later">
+      <div class="rung-dot">4</div>
+      <div class="rung-body">
+        <div class="rung-title">וואטסאפ, רעיונות, והשאר</div>
+        <p>בדיוק כמו בתוכנית ששלחנו: מעבר לוואטסאפ, רעיונות שמתאימים לעולם התוכן שלך, טיוטות לתגובות שאתה מאשר. הכול בהמשך.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label">שלך</div>
+  <h2>הקבצים שאתה משנה</h2>
+  <div class="card">
+    <ul class="files">
+      <li><code>prompts/analysis_rubric.md</code> <span>— מה לחפש בכל סרטון</span></li>
+      <li><code>prompts/digest.md</code> <span>— איך נראה הדוח של הבוקר</span></li>
+      <li><code>prompts/bot_persona.md</code> <span>— איך הבוט מדבר אליך</span></li>
+      <li><code>config/watchlist.yaml</code> <span>— היוצרים והנושאים</span></li>
+    </ul>
+    <p>כולם עברית. תשנה שורה — ומחר הדוח נראה אחרת. בלי לגעת בקוד. יש גם שיעורים קצרים של חמש דקות שיחכו לך שם.</p>
+  </div>
+
+  <div class="section-label">בלי לייפות</div>
+  <h2>האמת על העברית</h2>
+  <div class="note">
+    <p>אנחנו עוד <strong>לא יודעים</strong> אם העברית של ה-AI מספיק טובה. באמת לא.</p>
+    <p>את כל השאר בדקנו לעומק: שהמערכת לא נשברת, שהיא לא מבזבזת כסף, שהיא שולחת בזמן הנכון, ושאף אחד חוץ ממך לא יכול להשתמש בה. מצאנו לא מעט דברים שהיו שבורים — ותיקנו אותם לפני שהם הגיעו אליך.</p>
+    <p>אבל אם הניתוח יוצא כללי ומשעמם, פשוט לא תפתח את זה בבוקר השני. וזה הדבר היחיד שאי אפשר לבדוק בלי מפתח.</p>
+    <p><strong>לכן זה הדבר הראשון שנעשה ברגע שיהיה — ואתה זה שתחליט אם זה טוב.</strong></p>
+  </div>
+
+  <div class="footer">
+    <p>שאלות? תשאל את אליק.</p>
+    <p>או שתשאל את Claude בעצמך — תגיד לו "תסביר לי בעברית מה הקובץ הזה עושה", והוא יסביר. זאת בדיוק הנקודה.</p>
+  </div>
+</div>
+
+</body>
+</html>
